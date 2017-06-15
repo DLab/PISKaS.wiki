@@ -10,9 +10,10 @@ As root
  
 * Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
 
-    `add-apt-repository ppa:avsm/ppa`
-    `apt-get update`
-    `apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4`
+`   add-apt-repository ppa:avsm/ppa
+    apt-get update
+    apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4
+`
 
 * and now the next packages 
 

@@ -18,13 +18,19 @@ apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4
 
 * and now the next packages 
 
- `aptitude install libopenmpi1.6 openmpi-bin libopenmpi-dev`
+```
+aptitude install libopenmpi1.6 openmpi-bin libopenmpi-dev`
+```
 
 Now, NOT as root
-    Initialize OCaml with `opam switch 4.02.1`
+Initialize OCaml with 
+
+```
+`opam switch 4.02.1`
     `opam config env`
     `opam install mpi`
     `make` in PISKaS directory
+```
 
 This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.
 

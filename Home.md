@@ -4,32 +4,25 @@ Parallel Implementation of a Spatial Kappa Simulator, based on KaSim v3.5, is a 
 
 ## Installation
 
-To install PISKaS, follow the next steps:
+To install PISKaS in Ubuntu 16.04 LTS, follow the next steps:
 
-As root
+* Clone the repository
+```
+sudo apt-get install git
+git clone https://github.com/DLab/PISKaS.git path
+```
  
-* Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
-
+* Install opam and initialize
 ```
-add-apt-repository ppa:avsm/ppa
-apt-get update
-apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4
-```
-
-* and now the next packages 
-
-```
-aptitude install libopenmpi1.6 openmpi-bin libopenmpi-dev`
+sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
+opam init
+opam config env
+opam install mpi
 ```
 
-Now, NOT as root
-Initialize OCaml with 
-
+* Compile PISKaS
 ```
-`opam switch 4.02.1`
-    `opam config env`
-    `opam install mpi`
-    `make` in PISKaS directory
+make
 ```
 
 This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.

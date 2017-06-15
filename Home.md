@@ -1,74 +1,64 @@
 # PISKaS
 
-Parallel Implementation of a Spatial Kappa, based on KaSim, a stochastic simulator for rule-based models. With PISKaS you can create 'compartments' connected by 'links', and create 'transports' instructions among 'compartments'. This is useful when you have a non-homogeneous space. PISKaS is highly scalable due to its MPI implementation, which allows you to create many compartments and run your simulation on many cores.
+Parallel Implementation of a Spatial Kappa Simulator, based on KaSim v3.5, is a stochastic simulator for rule-based models. With PISKaS you can create _compartments_ connected by _links_, and create _transports_ instructions to move agents among _compartments_. Transport is especially useful when you have a non-homogeneous space. PISKaS is highly scalable due to its MPI implementation, which allows you to create several compartments and run your simulation on many computational cores.
 
 ## Installation
 
-To install follow the next steps:
+To install PISKaS, follow the next steps:
 
 As root
  
 * Install Opam (in Ubuntu 14.04, for other OS visit http://opam.ocaml.org/doc/Install.html)
 
     `add-apt-repository ppa:avsm/ppa`
-
     `apt-get update`
-
     `apt-get install ocaml ocaml-native-compilers camlp4-extra opam m4`
 
 * and now the next packages 
 
- `aptitude install libopenmpi1.6`
-
- `aptitude install openmpi-bin`
-
- `aptitude install libopenmpi-dev`
+ `aptitude install libopenmpi1.6 openmpi-bin libopenmpi-dev`
 
 Now, NOT as root
-*  Install OCaml, with `opam init --comp 4.02.1`
+    Initialize OCaml with `opam switch 4.02.1`
+    `opam config env`
+    `opam install mpi`
+    `make` in PISKaS directory
 
-* `opam config env`
+This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.
 
-* `opam install mpi`
+If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, i.e.:
 
-* `make` in PISKa directory
-
-This should produce PISKa binaries. You will need your own plotting program (like gnuplot) to visualize curves.
-
-If `make` doesn't works (Error: Unbound module Mpi), you should change
-the path in the Makefile to aims to OCaml mpi, ie,
-
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi  unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
+`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
 
 and run `make` again.
 
 If you are reinstalling just run:
 
-* `opam config env`
-* `make` in PISKa directory
+    `opam config env`
+    `make` in PISKa directory
 
-Now that PISKa is working you can put it in /usr/bin/ directory, so, as root:
+Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
 
-`cp PISKa /usr/bin/`
+`cp PISKaS /usr/bin/`
 
 ## Usage
 
-In order to run a simulation of 1000 rule applications of 2 compartment, type
+To run a simulation of 1000 rule applications of 2 compartments, type
 
-`mpirun -n 2 PISKa -i piskaFile.cka -t 1000 -p 1000 -sync-t 1`
+`mpirun -n 2 PISKa -i piskaFile -t 1000 -p 1000 -sync-t 1`
 
-This will produce a data file of 1000 point (-p option) containing the trajectory of 1000 time step (-t) with synchronization time among compartments of 1 time step (-sync-t). The number of processes (-n) must be equal to the number of compartments. 
+This command will produce two files of 1000 point (-p option) containing the trajectory with 1000 time steps (-t) with synchronization time among compartments of 1 time step (-sync-t). The number of processes (-n) must be equal to the number of compartments.
 
 Type:
 
-`PISKa --help` 
+`PISKaS --help` 
 
 for a complete list of options.
 
-##New functionality with regard to KaSim:
+## New functionalities with regard to KaSim:
 
-###Compartment: 
-To create a compartment of name 'compartmentA' and volume 1 we write:
+### Compartment: 
+For example, to create a compartment of name `compartmentA` and volume 1 we write
 
 `%compartment: 'compartmentA' 1`
 
@@ -76,40 +66,43 @@ and a matrix of 4x4 and each compartment of volume 1.5
 
 `%compartment: 'compartmentA' [4][4] 1.5`
 
+### Link:
+A link is a connection among two compartments, and it can be unidirectional or bidirectional. To set an unidirectional link (where only the agents present in 'compartmentA' can travel to 'compartmentB'), we write
 
-###Link:
-The link is the connection among compartment, it can be unidirectional or bidirectional. To set an unidirectional link among two compartments we write
+`%link: 'link_name' 'compartmentA' -> 'compartmentB'`
+
+We could define a time delay using `$ float` like
 
 `%link: 'link_name' 'compartmentA' -> 'compartmentB' $ 1`
 
-where only the agents present in 'compartmentA' can travel to 'compartmentB' with a delay time of 1. We can assume the delay time among compartment as the travel time. To set a bidirectional link we write
+We can assume the delay time among compartment as the travel time. To set a bidirectional link we write
 
 `%link: 'link_name' 'compartmentA' <-> 'compartmentB' $ 1`
 
 where agents in both compartments can move in any direction.
 
-*The unit of time is defined in the model by the rates, it can be seconds, weeks, years, etc.
+*The unit of time is arbitrary and related to your model description
 
-###Transport:
-The transport defines a rate of agents per unit of time traveling in a link. To set a rate of 1.3 to agent 'agentA()' in a link called 'link_name' we write
+### Transport:
+The transport defines the rate of agents per unit of time traveling inside a link. To set a rate of 1.5 time units for an agent 'agentA()' in a link called 'link_name' we write:
 
-`%transport: 'link_name' agentA() @ 1.3`
+`%transport: 'link_name' agentA() @ 1.5`
 
-and if we want to move joints or separated agents we write
+We could specify if the agent must be transported without linked agents or transported with connected agents without specifying which ones. For example
 
-`%transport: <move-join> 'link_name' agentA() @ 0.2`
+`%transport: <move-join> 'link_name' agentA() @ 0.2` and
 
 `%transport: <move-free> 'link_name' agentB() @ 0.7`
 
-where agentA will move with any agent join to it and agentB will separate and move alone. If you don't use the <move-join/free> option, by default is <move-join> (CHECK)
+define that agentA will move with any agent join to it and agentB will separate from any other agent and move alone. If you don't use the `<move-join>` or `<move-free>` option, the default is `<move-join>`.
 
-###Use:
-The use instruction is to define the compartment that will be used and set the initial conditions of it. If we want to initialize a compartment we write
+### Use:
+The use instruction define the compartment that will be used and set the initial conditions of it. If we want to initialize a compartment, we write
 
-    %use: 'compartmentA'
-    %init: 100 agentA() #define the number of agents
+    `%use: 'compartmentA'`
+    `%init: 100 agentA() #define the number of agents`
 
-where we initialize the compartmentA with 100 agents of name 'agentA()'. The instruction must go immediately after the instruction %use.
+where we initialize the compartmentA with 100 agents of name 'agentA()'. The instruction must go immediately after the instruction `%use`.
 
 If the agents are initialized with no states in its sites, the default state will be the first define state. For example:
 

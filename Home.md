@@ -90,53 +90,53 @@ define that agentA will move with any agent join to it and agentB will separate 
 
 ### Use:
 The use instruction define the compartment that will be used and set the initial conditions of it. If we want to initialize a compartment, we write
+```
+%use: 'compartmentA'
+%init: 100 agentA() #define the number of agents
+```
+where we initialize the compartmentA with 100 agents of name 'agentA()'. The instruction `%init:` must go immediately after the instruction `%use:`.
 
-    `%use: 'compartmentA'`
-    `%init: 100 agentA() #define the number of agents`
+If the agents are initialized with no states in its sites, the default state will be the first defined state. For example:
+```
+%agent: person(c~S~I)
+%use: 'compartment1'
+%init: 300 person()
+```
+will create 300 agents called 'person' in state 'S', the first defined state.
 
-where we initialize the compartmentA with 100 agents of name 'agentA()'. The instruction must go immediately after the instruction `%use`.
+### Precompiled binaries files
+PISKaS is able to create precompiled files to run faster computations, saving time in system initialization. In this way, you create a precompiled file, then load this file and change only parameters of interest. To create a precompiled file you should use the `-make-sim` option, and to load the `-load-sim` option.
 
-If the agents are initialized with no states in its sites, the default state will be the first define state. For example:
-
-    %agent: person(c~S~I)
-    %use: 'compartment1'
-    %init: 300 person()
-
-will create 300 agents 'person' in state 'S', the first defined state.
-
-
-###Precompiled binaries files
-PISKa is able to create precompiled files to run faster simulations, saving time in system initialization. In this way, you create a precompiled file, then load this file and change only parameters of interest. To create a precompiled file you should use the `-make-sim` option, and to load `-load-sim`.
-example:
-
-`mpirun -n 2 PISKa -i piskaFile.cka -make-sim precomp_file.out`
-
+For example:
+```
+mpirun -n 2 PISKa -i piskaFile.cka -make-sim precomp_file.out -t 0 -p 0 -sync-t 1`
+```
 where `precomp_file.out` is the precompiled binary file. Then, to load we use
-
-`mpirun -n 2 PISKa -t 1000 -p 1000 -sync-t 1 -load-sim precomp_file.out`
-
-in this way the system will not initialize again, saving that time. Using this option you can save about 20% of simulation time, depending on your model. Now, if you want to change some parameters of the precompiled file, you can create a perturbation file `parameters.cka`, and use it in this way
-
+```
+mpirun -n 2 PISKa -t 1000 -p 1000 -sync-t 1 -load-sim precomp_file.out
+```
+In this way the system will not initialize again, saving that time. Now, if you want to change some parameters of the precompiled file, you can create a perturbation file `parameters.cka`, and use it in this way:
+```
 `mpirun -n 2 PISKa -t 1000 -p 1000 -sync-t 1 -load-sim precomp_file.out -i parameters.cka`
-
-###Fixed rates in rules
-If you want to fix a rate, ie, you don't want it depends on the volume of a compartment, you use `@*`, for instance
-
-`'ruleName' agentA(),agentB() -> agentC() @* 1.5`
-
+```
+### Fixed rates in rules
+If you want to fix a rate, i.e., you don't want it depends on the volume of a compartment, you use `@*`, for instance
+```
+'ruleName' agentA(),agentB() -> agentC() @* 1.5
+```
 will fix the rate of this rule at 1.5, independently of the size of the compartment.
 
-##Kappa Syntax
-The next information is available in KaSim/Kappa documentation, but we put here a brief resume to a fast implementation of a model in PISKa.
+## Kappa Syntax
+The next information is available in KaSim/Kappa documentation, but we put here a brief resume for a fast implementation of a model in PISKaS.
 
-###Agent
+### Agent
 We define an agent in the following way
 
 `%agent: AgentName(site1~STATE1~STATE2, site2~STATE1, site3)`
 
 that mean the agent 'AgentName' has 3 sites, the first site is called 'site1' and has 2 possibles states, STATE1 and STATE2. Equal to site2. The third site 'site3' has no states.
 
-###Agents binding
+### Agents binding
 We can join two agents, binding by a site, in the following way
 
 `agentA(s~T, c!1), agentB(s~U, d!1)`

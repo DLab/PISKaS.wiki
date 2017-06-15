@@ -1,4 +1,4 @@
-## Usage
+### Usage
 
 To run a simulation of 1000 rule applications of 2 compartments, type
 ```

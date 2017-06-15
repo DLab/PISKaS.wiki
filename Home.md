@@ -86,7 +86,7 @@ We could specify if the agent must be transported without linked agents or trans
 
 `%transport: <move-free> 'link_name' agentB() @ 0.7`
 
-define that agentA will move with any agent join to it and agentB will separate from any other agent and move alone. If you don't use the `<move-join>` or `<move-free>` option, the default is `<move-join>`.
+define that agentA will move with any agent join to it and agentB will separate from any other agent and move alone. If you don't use the `<move-join>` or `<move-free>` options, the default is `<move-join>`.
 
 ### Use:
 The use instruction define the compartment that will be used and set the initial conditions of it. If we want to initialize a compartment, we write

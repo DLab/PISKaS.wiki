@@ -44,7 +44,7 @@ This command will produce two files of 1000 point (`-p` option) containing the t
 
 For a complete list of options, type:
 ```
-`PISKaS --help` 
+PISKaS --help
 ```
 
 ## New functionalities with regard to KaSim:

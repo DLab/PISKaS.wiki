@@ -1,4 +1,4 @@
-# PISKa
+# PISKaS
 
 Parallel Implementation of a Spatial Kappa, based on KaSim, a stochastic simulator for rule-based models. With PISKaS you can create 'compartments' connected by 'links', and create 'transports' instructions among 'compartments'. This is useful when you have a non-homogeneous space. PISKaS is highly scalable due to its MPI implementation, which allows you to create many compartments and run your simulation on many cores.
 

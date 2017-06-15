@@ -1,17 +1,13 @@
 # PISKaS
-
 Parallel Implementation of a Spatial Kappa Simulator, based on KaSim v3.5, is a stochastic simulator for rule-based models. With PISKaS you can create _compartments_ connected by _links_, and create _transports_ instructions to move agents among _compartments_. Transport is especially useful when you have a non-homogeneous space. PISKaS is highly scalable due to its MPI implementation, which allows you to create several compartments and run your simulation on many computational cores.
 
 ## Installation
-
 To install PISKaS in Ubuntu 16.04 LTS, follow the next steps:
-
 * Clone the repository
 ```
 sudo apt-get install git
 git clone https://github.com/DLab/PISKaS.git path
 ```
- 
 * Install opam and initialize
 ```
 sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
@@ -19,42 +15,37 @@ opam init
 opam config env
 opam install mpi
 ```
-
 * Compile PISKaS
 ```
 make
 ```
-
-This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.
-
-If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, i.e.:
-
-`OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I PATH_TO_YOUR_OPAM_MPI/.opam/SOMETHING/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg` 
-
+This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves. If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, e.g.:
+```
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
+```
 and run `make` again.
 
 If you are reinstalling just run:
-
-    `opam config env`
-    `make` in PISKa directory
-
+```
+opam config env
+make
+```
 Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
-
-`cp PISKaS /usr/bin/`
-
+```
+cp PISKaS /usr/bin/
+```
 ## Usage
 
 To run a simulation of 1000 rule applications of 2 compartments, type
+```
+mpirun -n 2 PISKa -i piskaFile -t 1000 -p 1000 -sync-t 1
+```
+This command will produce two files of 1000 point (`-p` option) containing the trajectory with 1000 time steps (`-t` option) with a synchronization time among compartments of 1 time steps (-sync-t). The number of processes (`-n` option) must be equal to the number of compartments in the model.
 
-`mpirun -n 2 PISKa -i piskaFile -t 1000 -p 1000 -sync-t 1`
-
-This command will produce two files of 1000 point (-p option) containing the trajectory with 1000 time steps (-t) with synchronization time among compartments of 1 time step (-sync-t). The number of processes (-n) must be equal to the number of compartments.
-
-Type:
-
+For a complete list of options, type:
+```
 `PISKaS --help` 
-
-for a complete list of options.
+```
 
 ## New functionalities with regard to KaSim:
 

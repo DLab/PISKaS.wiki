@@ -1,33 +1,33 @@
--## Installation
--To install PISKaS in Ubuntu 16.04 LTS, follow the next steps:
--* Clone the repository
--```
--sudo apt-get install git
--git clone https://github.com/DLab/PISKaS.git path
--```
--* Install opam and initialize
--```
--sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
--opam init
--opam config env
--opam install mpi
--```
--* Compile PISKaS
--```
--make
--```
--This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves. If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, e.g.:
--```
--OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
--```
--and run `make` again.
--
--If you are reinstalling just run:
--```
--opam config env
--make
--```
--Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
--```
--cp PISKaS /usr/bin/
--```
+## Installation
+To install PISKaS in Ubuntu 16.04 LTS, follow the next steps:
+* Clone the repository
+```
+sudo apt-get install git
+git clone https://github.com/DLab/PISKaS.git path
+```
+* Install opam and initialize
+```
+sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
+opam init
+opam config env
+opam install mpi
+```
+* Compile PISKaS
+```
+make
+```
+This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves. If make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed pi, e.g.:
+```
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt pg
+```
+and run `make` again.
+
+If you are reinstalling just run:
+```
+opam config env
+make
+```
+Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
+```
+cp PISKaS /usr/bin/
+```

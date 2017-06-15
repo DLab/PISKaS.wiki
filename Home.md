@@ -1,19 +1,6 @@
 # PISKaS
 Parallel Implementation of a Spatial Kappa Simulator, based on KaSim v3.5, is a stochastic simulator for rule-based models. With PISKaS you can create _compartments_ connected by _links_, and create _transports_ instructions to move agents among _compartments_. Transport is especially useful when you have a non-homogeneous space. PISKaS is highly scalable due to its MPI implementation, which allows you to create several compartments and run your simulation on many computational cores.
 
-## Usage
-
-To run a simulation of 1000 rule applications of 2 compartments, type
-```
-mpirun -n 2 PISKa -i piskaFile -t 1000 -p 1000 -sync-t 1
-```
-This command will produce two files of 1000 point (`-p` option) containing the trajectory with 1000 time steps (`-t` option) with a synchronization time among compartments of 1 time steps (-sync-t). The number of processes (`-n` option) must be equal to the number of compartments in the model.
-
-For a complete list of options, type:
-```
-PISKaS --help
-```
-
 ## New functionalities with regard to KaSim:
 
 ### Compartment: 

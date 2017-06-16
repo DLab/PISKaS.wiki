@@ -55,9 +55,10 @@ If the agents are initialized with no states in its sites, the default state wil
 %agent: person(c~S~I)
 %use: 'compartment1'
 %init: 300 person()
+%use: 'compartment2'
+%init: 500 person()
 ```
-will create 300 agents called 'person' in state 'S', the first defined state.
-
+will create 300 agents called 'person' in state 'S', the first defined state, in the first compartment and 500 agents in the same configuration but in the second compartment.
 
 ### Fixed rates in rules
 If you want to fix a rate, i.e., you don't want it depends on the volume of a compartment, you use `@*`, for instance

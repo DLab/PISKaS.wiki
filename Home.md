@@ -68,53 +68,44 @@ If you want to fix a rate, i.e., you don't want it depends on the volume of a co
 will fix the rate of this rule at 1.5, independently of the size of the compartment.
 
 ## Example
-Here we present a little and simple example of PISKa. It represents how an infection is spread in a population, with no control. This is an incomplete model, but it is useful to understand how to implement something in PISKa. For a complete model visit the folder [PISKa/models/predator/](https://github.com/naxo100/PISKa/tree/master/models/predator) in the source code.
+Here we present a little and simple example of PISKa. It represents how an infection spreads in a human population. This model help to understand how to implement something in PISKaS. For a complete model, visit the folder [PISKaS/models/predator/](https://github.com/DLab/PISKaS/tree/master/models/predator)
+´´´
+# We create an agent person with a site 's' (it can be any letter) with states S (susceptible) and I (infected) 
+%agent: person(s~S~I)
 
-    #We create 2 cities, the first with volume 1 and the second with volume 2
-    %compartment: 'cityA' 1 
-    %compartment: 'cityB' 2
+# We create 2 cities, the first with 1 volume units and the second with 2 volume units.
+%compartment: 'cityA' 1 
+%compartment: 'cityB' 2
 
-    #Here we create a bidirectional connection between cityA and cityB, with delay time 1
-    %link: 'highway' 'cityA' <-> 'cityB' $1
+# Here we create a bidirectional connection between cityA and cityB, with delay time of 1 time units
+%link: 'highway' 'cityA' <-> 'cityB' $1
 
-    #We define who can transport between cities and how often. In this case all persons
-    #can travel between cityA and cityB through the link 'highway', with a rate of 0.01
-    %transport: 'highway' person() @ 0.01
+# We define which agent can move between cities and how often. In this case all agents can travel between cityA and cityB through the link 'highway', with a rate of 0.01 time units
+%transport: 'highway' person(s~S) @ 0.01
+%transport: 'highway' person(s~I) @ 0.01
 
-    #We create an agent person with a site 's' (it can be any letter) with states 
-    #S (susceptible) and I (infected) 
-    %agent: person(s~S~I)
+# Kappa rules
+# We define that, when 2 person meet, one in state 'S' and other in state 'I', then the person in state 'S' will become 'I' with a rate of 0.001 time units. Without `%use:` above the Kappa rule, this is apply to both compartments.
+'contact1' person(s~S), person(s~I) -> person(s~I), person(s~I) @ 0.001
 
-    #Rules
-    #We define that when 2 person meet, one in state 'S' and other in state 'I', then 
-    #the person in state 'S' will become 'I' with a rate of 0.001
-    'contact1' person(s~S), person(s~I) -> person(s~I), person(s~I) @ 0.001
+# Now we initialize the cities
+# First cityA, with 1000 healthy people and 1 infected
+%use: 'cityA'
+%init: 1000 person(s~S)
+%init: 1 person(s~I)
 
-    #Now we initialize the cities
-    #First cityA, with 1000 healthy people and 1 infected
-    %use: 'cityA'
-    %init: 1000 person(s~S)
-    %init: 1 person(s~I)
+# Now the cityB, with 1500 healthy people and no one infected
+%use: 'cityB'
+%init: 1500 person(s~S)
 
-    #Now the cityB, with 1500 healthy people and no one infected
-    %use: 'cityB'
-    %init: 1500 person(s~S)
+#And finally we define the output variables (we define `%use:` to apply the subsecuent statements to all compartments)
+%use: 
+%obs: 'person_S' person(s~S)
+%obs: 'person_I' person(s~I)
+```
 
-    #And finally we define the output variables
-    %use: 
-    %obs: 'person_S' person(s~S)
-    %obs: 'person_I' person(s~I)
-
-
-Now to run this simulation we execute:
-
-`mpirun -n 2 PISKa -i simple_example.cka -t 100 -p 100 -sync-t 1`
-
-where -n 2 is the number of cities (and processors where it will run), -i is the input file that we called, in this case, 'simple_example.cka', -t 100 is the simulation time, -p 100 are the points that will be saved in the output file and -sync-t 1 is the synchronization time among compartments.
-
-##ERRORS
-ExceptionDefn.Semantics_Error(_, "Rule name Transport 1 superman() at 1.393503 (2,1) is already used") 
-If this happens, the agent traveling by the link will be destroyed, so now there is one less agent. Should be fixed.
-
-When reading parameters of a perturbation the program will freeze if there is a ";" at the end. There is no, still, a warning message about this.
-
+To run this simulation we execute:
+```
+mpirun -n 2 PISKaS -i simple_example.cka -t 100 -p 100 -sync-t 1
+```
+where `-n 2` is the number of compartments (and processors where they will be run), `-i simple_example.cka` is the input file that we called 'simple_example.cka', `-t 100` is the simulation time, `-p 100` is the number of points that will be stored in the output file and `-sync-t 1` is the synchronization frecuency among compartments.

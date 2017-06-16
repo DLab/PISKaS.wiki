@@ -69,7 +69,7 @@ will fix the rate of this rule at 1.5, independently of the size of the compartm
 
 ## Example
 Here we present a little and simple example of PISKa. It represents how an infection spreads in a human population. This model help to understand how to implement something in PISKaS. For a complete model, visit the folder [PISKaS/models/predator/](https://github.com/DLab/PISKaS/tree/master/models/predator)
-´´´
+```
 # We create an agent person with a site 's' (it can be any letter) with states S (susceptible) and I (infected) 
 %agent: person(s~S~I)
 

@@ -10,6 +10,7 @@ git clone https://github.com/DLab/PISKaS.git path
 sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
 opam init
 opam config env
+opam update
 opam install mpi
 ```
 * Compile PISKaS

@@ -15,7 +15,7 @@ We can join two agents, binding by a site, in the following way
 
 that means that agentA and agentB are binding each other by the c and d site respectively. The sign ! and it consecutive number make the binding.
   
-###Rules
+### Rules
 The rules are what governs the agent interactions. A rules syntax is given by
 
 `'ruleName' agentA(),agentB() -> agentC() @ 1.5`
@@ -34,7 +34,7 @@ is equal to
 
 so you don't have to define two operations.
 
-###Variables
+### Variables
 We can define some variables in the following way
 
 `%var: 'varName' 50`
@@ -45,7 +45,7 @@ which is the same to varName=50. We can also do something like
 
 where we are defining agentNumberA equals to the number of agents with name agentA.
 
-###Observable
+### Observable
 We can define the output of our simulation in the following way
 
 `%obs: 'varOutName' agentA(c~S)`
@@ -57,7 +57,7 @@ this will show in a column the numbers of agents with name agentA and site c in 
 
 and it will display two columns with the respective number of agents in its respective states.
 
-###Perturbation language (Modifications, kind of scripting)
+### Perturbation language (Modifications, kind of scripting)
 
 `%mod:` 
 

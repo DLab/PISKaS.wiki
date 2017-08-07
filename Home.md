@@ -70,25 +70,29 @@ will fix the rate of this rule at 1.5, independently of the size of the compartm
 ## Example
 Here we present a little and simple example of PISKa. It represents how an infection spreads in a human population. This model help to understand how to implement something in PISKaS. For a complete model, visit the folder [PISKaS/models/predator/](https://github.com/DLab/PISKaS/tree/master/models/predator)
 ```
-# We create an agent person with a site 's' (it can be any letter) with states S (susceptible) and I (infected) 
+# We create an agent person with a site 's' (it can be any letter) with states
+# S (susceptible) and I (infected) 
 %agent: person(s~S~I)
 
-# We create 2 cities, the first with 1 volume units and the second with 2 volume units.
+# We create 2 cities, the first with 1 volume units and the second with 2 
+# volume units.
 %compartment: 'cityA' 1 
 %compartment: 'cityB' 2
 
-# Here we create a bidirectional connection between cityA and cityB, with delay time of 1 time units
+# Here we create a bidirectional connection between cityA and cityB, with 
+# delay time of 1 time units
 %link: 'highway' 'cityA' <-> 'cityB' $1
 
-# We define which agent can move between cities and how often. In this case all agents
-# can travel between cityA and cityB through the link 'highway', with a rate of 0.01 time units
+# We define which agent can move between cities and how often. In this case 
+# all agents can travel between cityA and cityB through the link 'highway',
+# with a rate of 0.01 time units
 %transport: 'highway' person(s~S) @ 0.01
 %transport: 'highway' person(s~I) @ 0.01
 
 # Kappa rules
-# We define that, when 2 person meet, one in state 'S' and other in state 'I', then the person
-# in state 'S' will become 'I' with a rate of 0.001 time units. Without `%use:` above the Kappa 
-# rule, this is apply to both compartments.
+# We define that, when 2 person meet, one in state 'S' and other in state 'I',
+# then the person in state 'S' will become 'I' with a rate of 0.001 time units.
+# Without `%use:` above the Kappa rule, this is apply to both compartments.
 'contact1' person(s~S), person(s~I) -> person(s~I), person(s~I) @ 0.001
 
 # Now we initialize the cities
@@ -101,8 +105,8 @@ Here we present a little and simple example of PISKa. It represents how an infec
 %use: 'cityB'
 %init: 1500 person(s~S)
 
-#And finally we define the output variables (we define `%use:` to apply the subsecuent 
-#statements to all compartments)
+#And finally we define the output variables (we define `%use:` to apply the
+#subsecuent statements to all compartments)
 %use: 
 %obs: 'person_S' person(s~S)
 %obs: 'person_I' person(s~I)

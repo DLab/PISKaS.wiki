@@ -19,7 +19,7 @@ make
 ```
 This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves. If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, e.g.:
 ```
-OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt pg
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
 ```
 and run `make` again.
 

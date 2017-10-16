@@ -40,3 +40,13 @@ Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
 ```
 cp PISKaS /usr/bin/
 ```
+
+If after install PISKAs you have the error 
+```
+PISKa: error while loading shared libraries: libmpi.so.1: cannot open shared object file: No such file or directory
+```
+you should create a symbolic link in the /usr/lib folder
+
+```
+ln -s libmpi.so.12.0.2 libmpi.so.1
+``` 

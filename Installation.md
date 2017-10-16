@@ -13,6 +13,14 @@ opam config env
 opam update
 opam install mpi
 ```
+If install mpi doesn't work, you should install mpi from the source
+[ocamlmpi-source](https://github.com/xavierleroy/ocamlmpi) and then rewrite in the Makefile:
+
+```
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I /usr/local/lib/ocaml/4.02.3/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
+```
+
+
 * Compile PISKaS
 ```
 make

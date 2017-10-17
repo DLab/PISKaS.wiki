@@ -19,7 +19,7 @@ If install mpi doesn't work, you should install mpi from the source
 ```
 OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I /usr/local/lib/ocaml/4.02.3/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
 ```
-
+or copy the mpi folder to ~/.opam/system/lib folder
 
 * Compile PISKaS
 ```

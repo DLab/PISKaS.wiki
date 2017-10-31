@@ -13,27 +13,27 @@ opam config env
 opam update
 opam install mpi
 ```
-If install mpi doesn't work, you should install mpi from the source
-[ocamlmpi-source](https://github.com/xavierleroy/ocamlmpi) and then rewrite in the Makefile:
+You should change the path in the Makefile to aims to opam installed mpi, e.g.:
+```
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
+```
 
+If install mpi doesn't work, please refer to the following instructions. You don't need to edit the Makefile to point the mpi folder.
 ```
-OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I /usr/local/lib/ocaml/4.02.3/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
+opam switch 4.02.3
+eval `opam config env`
 ```
-or copy the mpi folder to ~/.opam/system/lib folder
 
 * Compile PISKaS
 ```
 make
 ```
-This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves. If `make` doesn't works (Error: Unbound module MPI), you should change the path in the Makefile to aims to opam installed mpi, e.g.:
-```
-OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
-```
-notice that compile ocaml mpi will generate a folder with name ocamlmpi, so you should replace in the path `../mpi` with `../ocamlmpi`. Now, run `make` again.
+
+This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.
 
 If you are reinstalling just run:
 ```
-opam config env
+make clean
 make
 ```
 Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:

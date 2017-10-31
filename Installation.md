@@ -29,7 +29,7 @@ This procedure should produce PISKaS binaries. You will need a plotting program 
 ```
 OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
 ```
-and run `make` again.
+notice that compile ocaml mpi will generate a folder with name ocamlmpi, so you should replace in the path `../mpi` with `../ocamlmpi`. Now, run `make` again.
 
 If you are reinstalling just run:
 ```

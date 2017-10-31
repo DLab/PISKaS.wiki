@@ -38,7 +38,8 @@ make
 ```
 Now that PISKaS is working you can put it in /usr/bin/ directory, so, as root:
 ```
-cp PISKaS /usr/bin/
+cd /usr/bin/
+ln -s path_to_PISKaS PISKaS
 ```
 
 If after install PISKAs you have the error 

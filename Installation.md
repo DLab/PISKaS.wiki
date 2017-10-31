@@ -42,7 +42,7 @@ cd /usr/bin/
 ln -s path_to_PISKaS PISKaS
 ```
 
-If after install PISKAs you have the error 
+If after install PISKaS you have the error 
 ```
 PISKa: error while loading shared libraries: libmpi.so.1: cannot open shared object file: No such file or directory
 ```

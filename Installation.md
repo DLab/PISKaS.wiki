@@ -13,7 +13,7 @@ opam config env
 opam update
 opam install mpi
 ```
-You should change the path in the Makefile to aims to opam installed mpi, e.g.:
+You should change the path in the Makefile to aims to where opam installed mpi, e.g.:
 ```
 OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
 ```
@@ -29,7 +29,7 @@ eval `opam config env`
 make
 ```
 
-This procedure should produce PISKaS binaries. You will need a plotting program (like gnuplot) to visualize curves.
+This procedure should produce PISKaS binaries.
 
 If you are reinstalling just run:
 ```

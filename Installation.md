@@ -8,18 +8,6 @@ git clone https://github.com/DLab/PISKaS.git path
 * Install opam and initialize
 ```
 sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
-opam init
-opam config env
-opam update
-opam install mpi
-```
-You should change the path in the Makefile to aims to where opam installed mpi, e.g.:
-```
-OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I ~/.opam/system/lib/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
-```
-
-If install mpi doesn't work, please refer to the following instructions. You don't need to edit the Makefile to point the mpi folder.
-```
 opam switch 4.02.3
 eval `opam config env`
 ```

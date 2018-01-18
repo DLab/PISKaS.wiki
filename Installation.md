@@ -17,7 +17,7 @@ Now you must install mpi from the source
 ```
 OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I /usr/local/lib/ocaml/4.02.3/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
 ```
-or copy the mpi folder to ~/.opam/system/lib folder
+or copy the mpi folder to ~/.opam/system/lib folder. Notice that compile ocaml mpi will generate a folder with name ocamlmpi, so you should replace in the path `../mpi` with `../ocamlmpi`.
 
 
 

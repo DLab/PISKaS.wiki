@@ -11,6 +11,15 @@ sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
 opam switch 4.02.3
 eval `opam config env`
 ```
+Now you must install mpi from the source
+[ocamlmpi-source](https://github.com/xavierleroy/ocamlmpi) and then rewrite in the Makefile:
+
+```
+OCAMLOPT = $(OCAMLBINPATH)ocamlopt.opt -I /usr/local/lib/ocaml/4.02.3/mpi unix.cmxa mpi.cmxa str.cmxa #-p #-g -ccopt -g -ccopt -pg
+```
+or copy the mpi folder to ~/.opam/system/lib folder
+
+
 
 * Compile PISKaS
 ```

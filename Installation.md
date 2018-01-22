@@ -8,6 +8,7 @@ git clone https://github.com/DLab/PISKaS.git path
 * Install opam and initialize
 ```
 sudo apt-get install opam ocaml-native-compilers m4 mpi-default-dev
+opam init
 opam switch 4.02.3
 eval `opam config env`
 ```
